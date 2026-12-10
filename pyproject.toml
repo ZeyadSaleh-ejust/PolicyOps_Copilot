@@ -10,7 +10,7 @@ requires-python = ">=3.13"
 dependencies = [
     "fastapi",
     "pydantic-settings>=2.16.4",
-    "strands-agents[ollama]>=1.69.0",
+    "strands-agents[ollama,openai]>=1.69.0",
 ]
 
 [project.scripts]
