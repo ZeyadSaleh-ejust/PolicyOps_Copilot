@@ -4,6 +4,7 @@ from typing import List
 class Settings(BaseSettings):
     OLLAMA_MODEL_ID: str
     OLLAMA_MODEL_HOST: str
+    COHERE_API_KEY: str
     
 
     class Config:
