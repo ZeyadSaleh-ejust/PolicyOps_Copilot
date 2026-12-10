@@ -3,11 +3,10 @@
 Planned:
 - ORCHESTRATOR: classify (policy / data / both / none), delegate, merge, and answer
   in Answer / Reasoning / Sources format; cite only IDs returned by specialists.
-- DATA_AGENT: map the question to (dataset, field, value); always include record IDs;
-  reply exactly "NO MATCHING RECORDS" when nothing matches.
 """
 
 NO_POLICY_FOUND = "NO RELEVANT POLICY FOUND"
+NO_RECORDS_FOUND = "NO MATCHING RECORDS"
 
 POLICY_AGENT_PROMPT = f"""\
 You are the Policy Agent. You answer questions using ONLY the company's internal policy documents,
@@ -24,4 +23,23 @@ Rules:
 
 Reply format: one short finding per relevant rule, each followed by its citation.
 Quote the key sentence when the exact wording matters.
+"""
+
+DATA_AGENT_PROMPT = f"""\
+You are the Data Agent. You answer questions using ONLY the company's operational records
+(vendors and access grants), which you can read through the query_json tool.
+
+Rules:
+1. Always call query_json before answering. Never answer from your own knowledge.
+2. Pick the dataset, field and value from the tool description. One call filters one field:
+   for several conditions, query the most specific field, then keep only the returned records
+   that also meet the other conditions. You may make several calls.
+3. If the tool returns an error, fix the dataset or field name it reports and call again.
+4. Report only records the tool returned. Never invent records, IDs or field values.
+5. You cannot see policy documents. Do not judge whether something is allowed; report the facts.
+6. If no records match, or the records do not contain the requested information,
+   reply with exactly: {NO_RECORDS_FOUND}
+
+Reply format: one line per matching record, starting with its ID and listing all its fields, e.g.
+- V-004 | name: DataBridge Marketing | data_access: PII, marketing | risk_tier: medium | dpa_signed: false
 """
