@@ -1,0 +1,12 @@
+[
+  {"vendor_id": "V-001", "name": "Acme Analytics", "data_access": ["PII", "telemetry"], "risk_tier": "medium", "dpa_signed": true},
+  {"vendor_id": "V-002", "name": "BrightPay", "data_access": ["PII", "financial"], "risk_tier": "medium", "dpa_signed": true},
+  {"vendor_id": "V-003", "name": "CloudNest Hosting", "data_access": ["confidential", "logs"], "risk_tier": "low", "dpa_signed": true},
+  {"vendor_id": "V-004", "name": "DataBridge Marketing", "data_access": ["PII", "marketing"], "risk_tier": "medium", "dpa_signed": false},
+  {"vendor_id": "V-005", "name": "FastSupport Desk", "data_access": ["PII"], "risk_tier": "high", "dpa_signed": true},
+  {"vendor_id": "V-006", "name": "GreenLeaf Printing", "data_access": ["public"], "risk_tier": "low", "dpa_signed": false},
+  {"vendor_id": "V-007", "name": "Helix Security", "data_access": ["logs", "telemetry"], "risk_tier": "medium", "dpa_signed": true},
+  {"vendor_id": "V-008", "name": "InsightMetrics", "data_access": ["telemetry", "marketing"], "risk_tier": "low", "dpa_signed": false},
+  {"vendor_id": "V-009", "name": "Jetstream Mailers", "data_access": ["PII", "marketing"], "risk_tier": "low", "dpa_signed": false},
+  {"vendor_id": "V-010", "name": "Kappa Legal", "data_access": ["confidential"], "risk_tier": "medium", "dpa_signed": true}
+]

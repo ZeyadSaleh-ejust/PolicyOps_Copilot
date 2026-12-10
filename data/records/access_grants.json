@@ -1,0 +1,14 @@
+[
+  {"grant_id": "G-001", "principal": "alice.hassan", "principal_type": "employee", "system": "prod-logs", "access_level": "read", "expires_at": "2027-06-30"},
+  {"grant_id": "G-002", "principal": "bob.ibrahim", "principal_type": "employee", "system": "customer-db", "access_level": "write", "expires_at": "2027-03-31"},
+  {"grant_id": "G-003", "principal": "carol.nasser", "principal_type": "contractor", "system": "staging-app", "access_level": "read", "expires_at": "2027-01-31"},
+  {"grant_id": "G-004", "principal": "dave.farouk", "principal_type": "contractor", "system": "prod-logs", "access_level": "read", "expires_at": "2027-02-28"},
+  {"grant_id": "G-005", "principal": "eve.mansour", "principal_type": "contractor", "system": "customer-db", "access_level": "read", "expires_at": "2027-01-15"},
+  {"grant_id": "G-006", "principal": "frank.adel", "principal_type": "employee", "system": "prod-logs", "access_level": "admin", "expires_at": "2027-12-31"},
+  {"grant_id": "G-007", "principal": "grace.samir", "principal_type": "employee", "system": "hr-portal", "access_level": "read", "expires_at": "2027-09-30"},
+  {"grant_id": "G-008", "principal": "hana.yousef", "principal_type": "contractor", "system": "wiki", "access_level": "read", "expires_at": "2026-10-31"},
+  {"grant_id": "G-009", "principal": "ivan.khalil", "principal_type": "employee", "system": "finance-system", "access_level": "write", "expires_at": "2027-05-31"},
+  {"grant_id": "G-010", "principal": "jade.omar", "principal_type": "contractor", "system": "staging-app", "access_level": "write", "expires_at": "2027-02-15"},
+  {"grant_id": "G-011", "principal": "karim.said", "principal_type": "employee", "system": "staging-app", "access_level": "admin", "expires_at": "2027-08-31"},
+  {"grant_id": "G-012", "principal": "laila.fawzy", "principal_type": "employee", "system": "customer-db", "access_level": "read", "expires_at": "2026-11-30"}
+]
