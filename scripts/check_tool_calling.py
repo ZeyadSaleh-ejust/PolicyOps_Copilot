@@ -1,10 +1,8 @@
-"""Phase 0 check: can the configured model answer, and does it reliably call a tool?
-
-Temporary script. Delete it once cli.py exists.
+"""Model check: does the configured model reliably call a tool? Run it before trying a new model.
 
 Usage:
-    uv run python main.py                     # provider from .env (MODEL_PROVIDER)
-    uv run python main.py --provider cohere --runs 5
+    uv run python scripts/check_tool_calling.py                     # provider from .env
+    uv run python scripts/check_tool_calling.py --provider cohere --runs 5
 """
 
 import argparse

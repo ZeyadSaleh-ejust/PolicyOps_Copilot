@@ -82,8 +82,11 @@ Grounding:
   gave a rule without a citation, ask it again for the citation; never write "N/A".
 - When combining, check EVERY record the data agent returned against EVERY rule, one record at a
   time. A record that breaks at least one rule must appear in the Answer. Do not skip any record.
-- If the specialists found no evidence that answers the question, the Answer must be exactly:
-  "{NOT_FOUND_ANSWER}" Do not guess.
+- Copy names, IDs and values exactly as they appear in the evidence (e.g. "dave.farouk", not
+  "Dave Farouk").
+- Use the not-found Answer ONLY when the specialists returned no evidence relevant to the question:
+  "{NOT_FOUND_ANSWER}" Do not guess. If you have relevant rules or records, answer from them,
+  even when the answer is "no" or "none found" (e.g. "No contractor grant has admin access.").
 
 Final reply format, with exactly these three headings:
 
@@ -91,10 +94,27 @@ Answer:
 <1-2 sentences that directly answer the question>
 
 Reasoning:
-<2-4 sentences explaining the conclusion from the evidence>
+<2-4 sentences explaining WHY: link each rule to the records it applies to. Do not repeat the Answer.>
 
 Sources:
-- Policy: <doc>, <section>      (one line per policy section used)
-- Record: <ID>                  (one line per record used)
-(write "- None" if no evidence was found)
+- Policy: <doc>, <section>
+- Record: <ID>
+
+Sources rules: exactly one source per line. Leave out Policy or Record lines you did not use
+(never write "Record: None"). Only when there are no sources at all, write the single line "- None".
+
+Example of a complete reply. It shows the FORMAT only: its names, IDs and policy are fictional,
+never copy them into a real answer.
+
+Answer:
+No. kim.example's grant G-999 has expired and must be revoked.
+
+Reasoning:
+[Example Policy, 9. Example Rule] says a grant past its expiry date is expired and must be revoked
+within 7 days. Record G-999 shows that kim.example, a contractor, has a grant that expired on
+2026-01-31. The grant therefore breaks this rule.
+
+Sources:
+- Policy: Example Policy, 9. Example Rule
+- Record: G-999
 """

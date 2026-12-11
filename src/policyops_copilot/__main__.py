@@ -1,1 +1,5 @@
-"""Allows `python -m policyops_copilot`; delegates to cli.main()."""
+"""Allows `python -m policyops_copilot`."""
+
+from policyops_copilot.cli import main
+
+raise SystemExit(main())
