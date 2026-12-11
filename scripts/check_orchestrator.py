@@ -31,13 +31,13 @@ FORMAT = re.compile(r"Answer:.*Reasoning:.*Sources:", re.DOTALL)
 CASES = {
     1: ("Can a contractor access production logs?", {POLICY}, set(), "Contractor Access"),
     2: ("Which vendors have access to PII?", {DATA}, {"V-001", "V-002", "V-004", "V-005", "V-009"}, None),
-    3: ("Which contractors have access to prod-logs?", {DATA}, {"G-004"}, None),
+    3: ("Which contractors have access to prod-logs?", {DATA}, {"G-004"}, "dave.farouk"),  # name copied exactly
     4: ("Which vendors receive PII in violation of the vendor policy?", {POLICY, DATA}, {"V-004", "V-005", "V-009"}, None),
     5: ("Do any contractor access grants violate the access control standard?", {POLICY, DATA}, {"G-004", "G-005", "G-010"}, None),
     6: ("Is DataBridge Marketing allowed to receive customer data?", {POLICY, DATA}, {"V-004"}, None),
     7: ("When does BrightPay's contract renew?", None, set(), NOT_FOUND_ANSWER),
-    # TEMPORARY held-out cases: not in the README and not used as prompt examples, so they test
-    # whether the prompt fixes generalise. Remove (or move to the README) when done.
+    # Held-out cases (README "Held-out questions"): never used as prompt examples, so they test
+    # whether the prompt fixes generalise.
     8: ("Is FastSupport Desk allowed to receive PII?", {POLICY, DATA}, {"V-005"}, "High-Risk Vendors"),
     9: ("Is jade.omar's access grant allowed?", {POLICY, DATA}, {"G-010"}, "Contractor Access"),
 }
@@ -80,6 +80,8 @@ def main() -> None:
             problems.append(f"missing IDs {sorted(missing)}")
         if text and text not in reply:
             problems.append(f"missing text {text!r}")
+        if "N/A" in reply:
+            problems.append("contains N/A (empty Reasoning or Sources)")
 
         passed += not problems
         print("PASS" if not problems else "FAIL: " + "; ".join(problems))

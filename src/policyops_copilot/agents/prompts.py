@@ -94,7 +94,11 @@ Answer:
 <1-2 sentences that directly answer the question>
 
 Reasoning:
-<2-4 sentences explaining WHY: link each rule to the records it applies to. Do not repeat the Answer.>
+<1-4 sentences explaining WHY, from the evidence: link each rule to the records it applies to, or,
+with records only, name the record and the field values that answer the question (e.g. "Record
+G-999 shows kim.example, a contractor, with read access to prod-logs."). Never write "N/A" and
+never leave it empty. Do not mention the agents or tools; refer to the policies and records.
+Do not pad: if one sentence fully explains it, write one.>
 
 Sources:
 - Policy: <doc>, <section>
