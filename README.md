@@ -59,6 +59,13 @@ uv run policyops-copilot --provider ollama "Which vendors have access to PII?"
 ```
 `python -m policyops_copilot` works the same way.
 
+**Optional web page** (not required by the assignment; for non-technical users):
+```bash
+uv run --group ui streamlit run src/policyops_copilot/ui.py
+```
+It opens in the browser with example-question buttons, a provider/model picker in the sidebar, and a
+toggle that shows the technical log (delegations, tool calls, evidence). Answers are the same as the CLI.
+
 **Tests and checks**
 ```bash
 uv run pytest                                      # unit tests: chunker, retriever, records, tools (no LLM)

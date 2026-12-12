@@ -1,14 +1,13 @@
 [project]
 name = "policyops-copilot"
 version = "0.1.0"
-description = "Add your description here"
+description = "Strands multi-agent CLI that answers policy and operational-record questions with traceable sources"
 readme = "README.md"
 authors = [
     { name = "Zeyad Mohamed Saleh", email = "zeyadsalih333@gmail.com" }
 ]
 requires-python = ">=3.13"
 dependencies = [
-    "fastapi",
     "pydantic-settings>=2.16.4",
     "rank-bm25>=0.2.2",
     "strands-agents[ollama,openai]>=1.69.0",
@@ -24,4 +23,7 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
+]
+ui = [
+    "streamlit>=1.40",
 ]
