@@ -1,0 +1,5 @@
+[
+  {"exception_id": "E-001", "grant_id": "G-004", "rule": "Access Control Standard, 4. Contractor Access", "status": "approved", "approved_by": "CISO", "justification": "Contractor supports the Q4 incident investigation and needs read access to production logs.", "end_date": "2027-01-31"},
+  {"exception_id": "E-002", "grant_id": "G-010", "rule": "Access Control Standard, 4. Contractor Access", "status": "rejected", "approved_by": "CISO", "justification": "Request for contractor write access on staging-app to speed up releases.", "end_date": "2027-02-15"},
+  {"exception_id": "E-003", "grant_id": "G-001", "rule": "Access Control Standard, 5. Production Systems", "status": "approved", "approved_by": "CISO", "justification": "Extended log retention review for an audit.", "end_date": "2027-03-31"}
+]
